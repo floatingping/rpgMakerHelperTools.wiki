@@ -735,11 +735,11 @@ and you would find:
 # `Game_Interpreter`
 ## What is `Game_Interpreter`
 as the following images. in the red box (**i would call it `event contents` later**), they are all controlled by`Game_Interpreter`. something like: `show text`, `add money`, `run script`, `run plugin`...etc.
-#### events in `map`
+#### `event contents` in `map`
 ![](https://i.imgur.com/kX26Rjj.png)  
-#### events in `troop`
+#### `event contents` in `troop`
 ![](https://i.imgur.com/5voxfak.png)  
-#### events in `comment event`
+#### `event contents` in `comment event`
 ![](https://i.imgur.com/SW70wf4.png)  
 
 
