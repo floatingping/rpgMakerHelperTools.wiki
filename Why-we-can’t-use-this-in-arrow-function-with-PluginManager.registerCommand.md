@@ -670,8 +670,8 @@ hiOfScope();
 ```
 
 > you would find **variables** or **function** would represent different meaning when executing in different scope.
->
-![](https://i.imgur.com/2GgorGb.png)  
+> 
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/scopeOfVariables.png)  
 when every statements in `function { ... }` executing, runtime would find nearest **variable** or **function** to use.  
 for example,
 1. when line16: `console.log(valOfScope1);` executing, runtime would find **valOfScope1** in order: red-> green -> blue.  
@@ -721,7 +721,7 @@ var objectOfScope4 = {
 objectOfScope2.hi();
 objectOfScope2.hi.call(objectOfScope3);
 ```
-![](https://i.imgur.com/XubWV8X.png)  
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/scopeOfFunctionOfObject.png)  
 * line 4: `console.log(this.val);` here, function of `this` is `objectOfScope2.hi`, and the scope of the function is the green area.
 * line 8: `console.log(this.val);` here, function of `this` is `obj.hi`, and the scope of the function is the red area.  
 and you would find:
@@ -736,11 +736,11 @@ and you would find:
 ## What is `Game_Interpreter`
 as the following images. in the red box (**i would call it `event contents` later**), they are all controlled by`Game_Interpreter`. something like: `show text`, `add money`, `run script`, `run plugin`...etc.
 #### `event contents` in `map`
-![](https://i.imgur.com/kX26Rjj.png)  
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForMap.png)  
 #### `event contents` in `troop`
-![](https://i.imgur.com/5voxfak.png)  
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForTroop.png)  
 #### `event contents` in `comment event`
-![](https://i.imgur.com/SW70wf4.png)  
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForCommonEvent.png)  
 
 
 
@@ -817,7 +817,7 @@ var objectOfArrow3 = { name: "arrow3" };
 objectOfArrow1.hi();
 objectOfArrow1.hi.call(objectOfArrow3);
 ```
-![](https://i.imgur.com/HoZqSZu.png)
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/thisScopeForArrowFunctionInfunctionOfObject.png)  
 * When `objectOfArrow1.hi();` executing until line8: `run.call(objectOfArrow2);`, line 5:`this` in red scope would be same as in green scope **because of `arrow function`**, so `this` would represent `objectOfArrow1`.
 * When `objectOfArrow1.hi.call(objectOfArrow3);` executing, `this` would represent `objectOfArrow3`.
 
@@ -835,7 +835,7 @@ var objectOfArrow5 = { name: "arrow5" };
 objectOfArrow4.hi(); //you would see: window
 objectOfArrow4.hi.call(objectOfArrow5); //you would see: window
 ```
-![](https://i.imgur.com/6p2WIpT.png)
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/thisScopeInArrowFunctionOfObject.png)
 * When `objectOfArrow4.hi();` executing, line 4:`this` in green scope would be same as in blue scope **because of `arrow function`**.  
   and we can just know the blue scope as `window`'s running function like `window.currentExecutingFunction();`, so `this` would represent `window`.
 * When `objectOfArrow4.hi.call(objectOfArrow5);` executing, `this` would represent `window`, too.
@@ -887,7 +887,7 @@ func.bind(self)(args);
 Why we can’t use `this` in `arrow function` with `PluginManager.registerCommand`?
 1. because RPGMaker MZ uses `bind` to execute, RPGMaker MZ would expect `this` would be replace with `Game_Interpreter` in **plugin's `callback`**.
 2. when you use `this` in the `arrow function` when making plugin, `this` would represent `window`.
-![](https://i.imgur.com/QxvysZl.png)
+![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/thisForArrowFunction.png)  
 > Tip: When **plugin's `callback`** is **declared** (the yellow box), its `this` is as same as its function(the green scope).  
 and when the `arrow function` (the pink box) is **declared**, its `this` is as same as its function(the blue scope).  
 that is: `this` in line4: `console.log(this);` is same as the `this` in blue scope.  
