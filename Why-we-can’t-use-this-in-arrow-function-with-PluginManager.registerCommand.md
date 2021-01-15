@@ -739,7 +739,7 @@ as the following images. in the red box (**i would call it `event contents` late
 ![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForMap.png)  
 #### `event contents` in `troop`
 ![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForTroop.png)  
-#### `event contents` in `comment event`
+#### `event contents` in `common event`
 ![](https://raw.githubusercontent.com/floatingping/rpgMakerHelperTools/master/images/eventContentsForCommonEvent.png)  
 
 
